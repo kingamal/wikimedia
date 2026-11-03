@@ -9,7 +9,7 @@ we współpracy ze Stowarzyszeniem Wikimedia Polska.
 - **Sezonowość**: średnia oglądalność w poszczególnych miesiącach (2016–2025); kolorem wyróżnione miesiące powyżej średniej rocznej
 - **Udział urządzeń**: dziesięcioletni trend: desktop, mobile web i aplikacja mobilna jako procent całego ruchu
 - **Weryfikacja tezy o AI**: trend na tle dat wdrożenia ChatGPT i AI Overviews w Polsce
-- **Trend długookresowy**: 126 miesięcy, od stycznia 2016 do czerwca 2026
+- **Trend długookresowy**: 130 miesięcy, od stycznia 2016 do października 2026
 - **Porównanie z kontekstem**: ruch Wikipedii zestawiony z liczbą mieszkańców
   i internautów w Polsce, w skali indeksowej 2016 = 100
 - **Mapa ciepła**: miesiąc × rok, ze skalą i oznaczeniem braku danych
@@ -53,18 +53,22 @@ wikipedia-seasonal/
 
 ## Kluczowe obserwacje
 
-- **Styczeń jest najsilniejszy** (354 mln wyświetleń średnio), **lipiec najsłabszy** (275 mln), różnica wynosi 29%
-- **Rytm roku szkolnego** powtarza się w każdym roku bez wyjątku: wzrost od października, szczyt w styczniu i marcu, zapaść w wakacje
-- **Przesunięcie na mobile, ale nie jednokierunkowe**: udział desktopu spadł z 68,2% (2016) do 39,4% (2023), po czym **odbił do 44,0% w 2025**. Mobile web przejął większość ruchu w 2022 roku
-- **Aplikacja mobilna pozostaje marginalna**: poniżej 1% ruchu przez całe dziesięciolecie
-- **Ruch ogółem maleje**: 3,84 mld wyświetleń w 2016 wobec 3,49 mld w 2025 (−9,2%)
-- **2020 jako anomalia**: kwiecień (402 mln) i maj (407 mln) to najwyższe wartości w całym zbiorze poza styczniami. Sezonowość pękła w czasie lockdownu
-- **AI nie tłumaczy spadku w czasie**: najgłębsze spadki przypadły na jesień 2024 i początek 2025,
-  a AI Overviews uruchomiono w Polsce dopiero 25 marca 2025. Po tej dacie trend się ustabilizował
-  (+0,5%), a jesień 2025 przyniosła wzrosty rzędu 20% rok do roku
+- **Styczeń jest najsilniejszy** (281 mln wyświetleń średnio), **lipiec najsłabszy** (210 mln), różnica wynosi 34%
+- **Rytm roku szkolnego i akademickiego** powtarza się co roku: wrzesień zostaje na poziomie wakacji,
+  skok (+12%) przychodzi w październiku wraz z początkiem roku akademickiego, szczyt w styczniu
+  przed zimową sesją, spadki w lutym (ferie, przerwa międzysemestralna) i w czerwcu
+- **Przesunięcie na mobile**: udział desktopu spadł z 63,6% (2016) do 32,2% (2024) i 32,5% (2025).
+  Mobile web wyprzedził desktop w 2018 roku
+- **Aplikacja mobilna pozostaje marginalna**: około 1% ruchu przez całe dziesięciolecie
+- **Ruch ogółem maleje**: 3,06 mld wyświetleń w 2016 wobec 2,44 mld w 2025 (−20,2%)
+- **2020 jako anomalia**: kwiecień i maj (po ok. 323 mln) wybijają się ponad zwykły rytm. Sezonowość pękła w czasie lockdownu
+- **AI nie rozpoczęła spadku, ale zbiega się z jego przyspieszeniem**: trend opada od marca 2021,
+  najszybciej jesienią 2022 (−13% w skali roku). Rok przed uruchomieniem AI Overviews w Polsce
+  (25 marca 2025) trend stracił 3,7%, rok po nim 9,8%. Część tego spadku może wynikać ze zmiany
+  wykrywania botów przez Wikimedia w 2025 roku
 - **Demografia nie tłumaczy spadku**: ludności Polski ubywa (−4%), ale internautów przybyło (+16%).
-  Mimo to liczba wyświetleń przypadających na jednego internautę spadła o **21,7%**,
-  ze 138 do 108 rocznie. Wikipedia traci nie dlatego, że jest nas mniej, tylko dlatego,
+  Mimo to liczba wyświetleń przypadających na jednego internautę spadła o **31,2%**,
+  ze 110 do 76 rocznie. Wikipedia traci nie dlatego, że jest nas mniej, tylko dlatego,
   że każdy sięga po nią rzadziej
 
 ## Identyfikacja wizualna
@@ -83,13 +87,20 @@ Dashboard stosuje system wizualny Wikimedia zgodnie z wytycznymi konkursu:
 
 - **Zbiór**: miesięczna liczba wyświetleń stron pl.wikipedia.org w podziale na desktop, mobile web i aplikację mobilną
 - **Pochodzenie**: Wikimedia Analytics, [Wikimedia Analytics API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/),
-  udostępnione w repozytorium [BI_NGO 2026: Wikimedia Polska](https://github.com/bi-ngo-wolontariat/BI_NGO-2026-Wikimedia-Polska)
-- **Zakres**: od stycznia 2016 do czerwca 2026 (126 miesięcy)
-- **Filtr ruchu**: `agent=user`, dane nie obejmują ruchu botów i pełzaczy
-- **Uwaga metodologiczna**: rok 2026 jest niepełny (dane do czerwca), dlatego został wyłączony
+  pobrane bezpośrednio z API. Pierwsza wersja dashboardu korzystała ze zbioru z repozytorium
+  [BI_NGO 2026: Wikimedia Polska](https://github.com/bi-ngo-wolontariat/BI_NGO-2026-Wikimedia-Polska),
+  którego wartości odpowiadały kategorii `all-agents` (z botami i pełzaczami), dlatego dane zastąpiono
+- **Zakres**: od stycznia 2016 do października 2026 (130 miesięcy)
+- **Filtr ruchu**: `agent=user`, czyli wyłącznie ruch ludzi, bez kategorii `spider` i `automated`.
+  Dane pobrano z [Pageviews API](https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/pl.wikipedia.org/all-access/user/monthly/2016010100/2026103100)
+  3 listopada 2026 roku. Kategorię `automated` Wikimedia wyodrębnia od kwietnia 2020 roku,
+  więc wcześniej część ruchu automatycznego mogła być liczona jako ruch ludzi. W 2025 roku Wikimedia
+  [poprawiła wykrywanie botów](https://diff.wikimedia.org/2025/10/17/new-user-trends-on-wikipedia/)
+  i przeliczyła dane za marzec–sierpień 2025
+- **Uwaga metodologiczna**: rok 2026 jest niepełny (dane do października), dlatego został wyłączony
   z obliczeń średnich sezonowych i z wykresu udziału urządzeń. Średnie miesięczne liczą się
   z dziesięciu pełnych lat 2016–2025 (pole `years_count` w `data.json`). Wykres trendu
-  długookresowego i mapa ciepła pokazują komplet 126 miesięcy; w mapie ciepła brakujące
+  długookresowego i mapa ciepła pokazują komplet 130 miesięcy; w mapie ciepła brakujące
   miesiące 2026 oznaczono jako „brak danych"
 
 ## Dane zewnętrzne
