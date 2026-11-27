@@ -48,6 +48,7 @@ wikipedia-seasonal/
 │   └── fonts/
 │       ├── montserrat-latin-ext.woff2      # SIL OFL 1.1
 │       └── source-serif-4-latin-ext.woff2  # SIL OFL 1.1
+├── LICENSE                                 # CC BY 4.0, pełny tekst licencji
 └── README.md
 ```
 
@@ -73,7 +74,7 @@ wikipedia-seasonal/
 
 ## Identyfikacja wizualna
 
-Dashboard stosuje system wizualny Wikimedia zgodnie z wytycznymi konkursu:
+Dashboard stosuje system wizualny Wikimedia zgodnie z wytycznymi projektu:
 
 - **Kolory**: paleta [Core](https://meta.wikimedia.org/wiki/Brand/colours) (biel, czernie 25/50/75)
   jako struktura oraz Legacy w wariantach AAA jako akcenty:
@@ -127,5 +128,10 @@ Dashboard jest responsywny i nie wymaga połączenia z zewnętrznymi serwerami.
 
 ## Licencja
 
-Wizualizacja: **Kinga Maleszewska**, MultiTask Creations, #BI_NGO 2026.
-Logotypy i fonty na licencjach wskazanych w sekcji „Struktura plików".
+Autor: **Kinga Maleszewska**, 2026. Praca udostępniona na licencji
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pl) (pełny tekst w pliku `LICENSE`).
+
+Licencja obejmuje wizualizację: kod, układ, teksty i opracowanie wykresów.
+Nie obejmuje danych (źródła i ich licencje opisano w sekcji „Źródła danych”)
+ani logotypów, fontów i biblioteki Chart.js, udostępnianych na licencjach
+wskazanych w sekcji „Struktura plików”.
